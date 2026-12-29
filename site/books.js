@@ -1,0 +1,55 @@
+// Every Valentine cover: [file name, title, background colour, one line about it]
+const GROUPS = {
+  'Just us': [
+    ['love-you-more','Love You More','#e0313f','Your photo in a lace heart'],
+    ['my-person','My Person','#fdc5db','One taped-up instant photo'],
+    ['our-story','Our Story','#a6dcf2','Two photo booth strips'],
+    ['heart-to-heart','Heart to Heart','#ffe4e3','A pair of gold lockets'],
+    ['forever-us','Forever Us','#7a1230','Your photo as a postage stamp'],
+    ['perfect-match','Perfect Match','#fff8eb','A matchbox with heart matches'],
+    ['love-at-first-sight','Love at First Sight','#ffedb0','Heart-shaped sunglasses'],
+    ['better-together','Better Together','#9fd8cb','Two pieces of one puzzle']],
+  'Sweet things': [
+    ['sweet-on-you','Sweet on You','#bee3da','A photo on top of the cake'],
+    ['my-sweet-treat','My Sweet Treat','#bfe3f5','A pink sprinkle donut'],
+    ['my-honey','My Honey','#fef1b3','A honey jar and two bees'],
+    ['melt-my-heart','Melt My Heart','#ffb3c7','A cone with a cherry on top'],
+    ['perfect-blend','Perfect Blend','#ffcdb8','For the coffee dates'],
+    ['crazy-for-you','Crazy for You','#aadccb','A gumball machine for two'],
+    ['movie-night','Movie Night','#8dd0e8','Popcorn and a ticket'],
+    ['two-peas-in-a-pod','Two Peas in a Pod','#fdc5db','One photo for each pea']],
+  'Adventures': [
+    ['our-adventure','Our Adventure','#8fd0c5','A well-traveled suitcase'],
+    ['on-cloud-nine','On Cloud Nine','#a6dcf2','The view from your window seat'],
+    ['to-the-moon-and-back','To the Moon & Back','#6c7bd0','A crescent moon and a rocket'],
+    ['along-for-the-ride','Along for the Ride','#bfe3f2','A packed camper van'],
+    ['up-and-away','Up & Away','#ffedb0','A heart hot air balloon'],
+    ['out-of-this-world','Out of This World','#1b1f4b','Your own ringed planet'],
+    ['rain-or-shine','Rain or Shine','#a9bae3','One umbrella, raining hearts'],
+    ['my-whole-world','My Whole World','#14263f','The two of you in a snow globe']],
+  'Playful': [
+    ['love-mixtape','Love Mixtape','#ffd166','A cassette with your photo label'],
+    ['my-fave-show','My Fave Show','#7a1230','Now showing: you two'],
+    ['on-repeat','On Repeat','#d2c5f2','Your photo as the album art'],
+    ['my-player-two','My Player Two','#ffe08a','A pink handheld console'],
+    ['picture-perfect','Picture Perfect','#ffedb0','Fresh out of the camera'],
+    ['i-pick-you','I Pick You','#f9a9c4','The best prize in the claw machine'],
+    ['love-story','Love Story','#f2586a','A clapperboard for your film'],
+    ['lucky-in-love','Lucky in Love','#f9a3be','Queen and king of hearts']],
+  'For always': [
+    ['home-is-you','Home Is You','#cfe6c6','A little house with a red door'],
+    ['grow-old-with-me','Grow Old With Me','#bee3f5','A heart-shaped tree'],
+    ['my-sunshine','My Sunshine','#fdc5db','A sunflower with your photo inside'],
+    ['bear-hugs','Bear Hugs','#fbc4d4','A teddy who keeps your photo safe'],
+    ['every-second','Every Second','#f9876b','An alarm clock set to you'],
+    ['love-in-bloom','Love in Bloom','#bfd8f7','Tulips in a photo vase'],
+    ['my-best-gift','My Best Gift','#e0313f','Your photo in a wrapped box'],
+    ['love-potion','Love Potion','#4a2b6b','A corked bottle of pink potion']],
+  'No photo on the cover': [
+    ['love-letters','Love Letters','#ffc3d7','An open envelope'],
+    ['be-mine','Be Mine','#e5344e','A box of chocolates'],
+    ['you-and-me','You & Me','#fff3df','Two cherries, one bow'],
+    ['date-night','Date Night','#14263f','Candlelight and two glasses'],
+    ['love-birds','Love Birds','#a9d4f5','A pair of swans'],
+    ['my-valentine','My Valentine','#d2c5f2','A bunch of tulips']]
+};

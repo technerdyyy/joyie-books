@@ -1,12 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { bySlug } from "@/lib/books";
-import { useSelection } from "./Selection";
 import Shelf from "./Shelf";
 
 export default function Hero() {
-  const { view } = useSelection();
   return (
     <header className="hero panel">
       <nav aria-label="Main">
@@ -25,7 +20,7 @@ export default function Hero() {
         <p>Pick a cover, add your photos, and turn the two of you into a real hardback book.</p>
         <div className="row">
           <a className="btn clay" href="#covers">Choose your cover</a>
-          <button type="button" className="btn ghost" aria-haspopup="dialog" onClick={() => view(bySlug("forever-us"))}>Open one in 3D</button>
+          <a className="btn ghost" href="#flip">Open one in 3D</a>
         </div>
       </div>
       <Shelf />

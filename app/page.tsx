@@ -1,12 +1,12 @@
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Covers from "@/components/Covers";
 import Faq from "@/components/Faq";
+import FlipBook from "@/components/FlipBook";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Process from "@/components/Process";
 import { SelectionProvider } from "@/components/Selection";
 import Stage from "@/components/Stage";
-import Summary from "@/components/Summary";
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
       <main>
         <Covers />
         <Process />
-        <Summary />
+        <FlipBook />
         <Faq />
       </main>
       <Footer />

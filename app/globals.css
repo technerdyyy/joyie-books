@@ -35,13 +35,11 @@ nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:not(.logo):hover
 .intro p{max-width:44em;margin:16px auto 22px;font-size:clamp(17px,1.35vw,20px)}
 .intro .row{justify-content:center}
 .shelf{flex:1;display:flex;flex-direction:column;justify-content:flex-end;--w:clamp(112px,min(14.5vw,48vh - 172px),300px)}
-.boards{display:flex;justify-content:center;background:linear-gradient(#ecd0b6 58%,#d3a988 0) bottom/100% 38px no-repeat}
+.boards{display:flex;justify-content:center;background:linear-gradient(#e6c6a9,#efd6bf 68%,#d3a988 0) bottom/100% 52px no-repeat}
 .board{display:flex;justify-content:center}
-.slot{padding:24px calc(var(--w)*.12) 26px;perspective:calc(var(--w)*8);perspective-origin:50% 45%;position:relative}
-.slot{--sx:calc(50% + var(--w)*.4);--sy:27px}
+.slot{padding:24px calc(var(--w)*.12) 26px;--under:26px;perspective:calc(var(--w)*8);perspective-origin:50% 50%;position:relative}
 /* page edges that never show at this angle, and would bleed through the cover as a hairline */
 .slot .pt,.slot .pb,.slot .pr,.card .pt,.card .pb{display:none}
-.slot::before{content:"";position:absolute;left:12%;right:12%;bottom:20px;height:12px;background:radial-gradient(closest-side,#4a2a1a8c,#0000)}
 .slot .bk{z-index:1;transform:rotateY(37deg);transition:transform .5s cubic-bezier(.3,.7,.2,1)}
 .slot:focus-visible{outline-offset:-6px}
 .slot:focus-visible .bk{transform:translateY(-12px) rotateY(24deg)}
@@ -72,9 +70,10 @@ nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:not(.logo):hover
  linear-gradient(100deg,#00000017,#00000021)}
 .cv>.ep{transform:rotateY(180deg);background:var(--c)}
 
-/* the shadow a standing book throws behind it, to the right */
-.slot::after,.card .set::before{content:"";position:absolute;left:var(--sx);bottom:var(--sy);width:calc(var(--w)*.42);height:calc(var(--w)*.13);transform-origin:0 100%;transform:skewY(-8deg);
- background:linear-gradient(90deg,#1c120d99,#1c120d40 50%,#0000 92%);border-radius:0 100% 60% 0/0 40% 100% 0;filter:blur(calc(var(--w)*.014))}
+/* the shadow a standing book throws on the floor. The image is calculated for this exact angle and camera. */
+.slot::after,.card .set::after{content:"";position:absolute;left:calc(50% - var(--w)*.6);bottom:calc(var(--under) - var(--w)*.1115);width:calc(var(--w)*1.6);height:calc(var(--w)*.25);background:url(/shadow.webp) 0 0/100% 100% no-repeat;opacity:.75;pointer-events:none;transition:opacity .4s}
+.slot:has([data-out])::after,.card .set:has([data-out])::after{opacity:0}
+@media(hover:hover){.slot:hover::after{opacity:.45}}
 
 /* 3D viewer */
 html:has(.stage[open]){overflow:hidden}
@@ -129,8 +128,7 @@ html:has(.stage[open]){overflow:hidden}
 .card{background:#fff;border-radius:14px;text-align:left;padding:0 22px 20px;display:flex;flex-direction:column;--w:clamp(104px,12.4vw,190px);animation:rise .55s both;animation-delay:calc(var(--i)*45ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .card .set{display:grid;place-items:center;padding:clamp(28px,3.4vw,52px) 0 clamp(24px,2.6vw,38px);perspective:calc(var(--w)*8);position:relative}
-.card .set{--sx:calc(50% + var(--w)*.4);--sy:calc(clamp(24px,2.6vw,38px) + var(--w)*.03)}
-.card .set::after{content:"";position:absolute;width:var(--w);height:calc(var(--w)*.08);bottom:calc(clamp(24px,2.6vw,38px) - var(--w)*.05);background:radial-gradient(closest-side,#4a2a1a33,#0000)}
+.card .set{--under:clamp(24px,2.6vw,38px)}
 .card .bk{transform:rotateY(37deg);transition:transform .7s cubic-bezier(.3,.7,.2,1);z-index:1}
 .card strong{font-size:18px;line-height:1.3}.card small{font-size:15px;color:var(--soft);line-height:1.4}
 @media(hover:hover){.card:hover .bk{transform:rotateY(18deg) translateX(10%);--o:-122deg}}
@@ -211,7 +209,7 @@ details p{padding:0 40px 22px 0;max-width:62ch}
 @media(hover:none){.mouse{display:none}}
 @media(max-width:600px){
  .shelf{--w:clamp(84px,25vw,150px)}.intro{padding-bottom:12px}
- .boards{flex-direction:column;background:none}.board{background:linear-gradient(#ecd0b6 58%,#d3a988 0) bottom/100% 32px no-repeat}
- .slot{padding:20px calc(var(--w)*.1) 22px;--sy:21px}.slot::before{bottom:16px}
+ .boards{flex-direction:column;background:none}.board{background:linear-gradient(#e6c6a9,#efd6bf 65%,#d3a988 0) bottom/100% 38px no-repeat}
+ .slot{padding:20px calc(var(--w)*.1) 22px;--under:22px}
  .stage .lead{margin:10px auto 14px}.now{padding:10px 0;margin-bottom:16px}.turnrow{margin-top:12px}.stage h2{font-size:28px}
 }

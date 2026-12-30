@@ -6,7 +6,8 @@ import { bySlug } from "@/lib/books";
 import { CUSTOMIZER_URL } from "@/lib/config";
 import { playPage } from "@/lib/pageSound";
 import { prefersCalm, useFrameLoop } from "@/lib/useFrameLoop";
-import { FLIP_LEAVES as SHEETS, type Side } from "./samplePages";
+import { FLIP_LEAVES as SHEETS } from "./layoutPages";
+import type { Side } from "./samplePages";
 
 const COVER = bySlug("my-person");
 /** Strips per sheet. More strips bend more smoothly. */
@@ -26,10 +27,10 @@ const label = (pos: number) => {
   if (pos === LEAVES) return "Back cover";
   if (pos === 1) return `Page 1 of ${total}`;
   if (pos === LAST) return `Page ${total} of ${total}`;
-  return `Pages ${pos * 2 - 2}–${pos * 2 - 1} of ${total}`;
+  return `Pages ${pos * 2 - 2} and ${pos * 2 - 1} of ${total}`;
 };
 
-const Page = ({ side }: { side: Side }) => <div className={side.full ? "fb-page full" : "fb-page"}>{side.content}</div>;
+const Page = ({ side }: { side: Side }) => <div className="fb-page">{side.content}</div>;
 
 /** A sheet is a chain of strips, each hinged on the one before it, so the page can curl. */
 function Strip({ index, front, reverse }: { index: number; front: Side; reverse: Side }) {
@@ -70,7 +71,7 @@ export default function FlipBook() {
     const closedFront = 1 - t[0];
     const closedBack = t[LAST];
     const closed = closedFront + closedBack;
-    el.style.transform = `rotateX(${23 + closed * 4}deg) rotateY(${(closedFront - closedBack) * 26}deg) translateX(${((closedBack - closedFront) * pw) / 2}px)`;
+    el.style.transform = `rotateX(${18 + closed * 9}deg) rotateY(${(closedBack - closedFront) * 19}deg) translateX(${((closedBack - closedFront) * pw) / 2}px)`;
 
     // Only the moving leaves and the ones they uncover need drawing
     const firstRight = t.findIndex((n) => n < 1);
@@ -207,8 +208,12 @@ export default function FlipBook() {
     <section id="flip" className="flip" aria-label="Flip through a sample book">
       <div className="head">
         <h2>Go on, turn the page</h2>
-        <p>This is how your book will look and move. Drag a page, or tap it to flip.</p>
+        <p className="fb-cue"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>Drag or tap to flip through</p>
       </div>
+      <div className="fb-wrap">
+        <button type="button" className="round fb-sound" aria-label="Page-turning sound" aria-pressed={sound} title={sound ? "Sound on" : "Sound off"} onClick={() => setSound(!sound)}>
+          <svg viewBox="0 0 24 24"><path d="M11 5L6.5 9H3v6h3.5l4.5 4z" />{sound ? <path d="M15 9a4.5 4.5 0 010 6M18 6a9 9 0 010 12" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}</svg>
+        </button>
       <div
         className="fb-stage"
         ref={stage}
@@ -277,19 +282,18 @@ export default function FlipBook() {
           </div>
         </div>
       </div>
+      </div>
       <div className="fb-bar">
         <button type="button" className="round" aria-label="Previous page" disabled={pos === 0} onClick={() => go(-1)}>
-          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
         </button>
         <span className="fb-where" aria-live="polite">{label(pos)}</span>
         <button type="button" className="round" aria-label="Next page" disabled={pos === LEAVES} onClick={() => go(1)}>
-          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
-        </button>
-        <button type="button" className="round" aria-label="Page-turning sound" aria-pressed={sound} title={sound ? "Sound on" : "Sound off"} onClick={() => setSound(!sound)}>
-          <svg viewBox="0 0 24 24"><path d="M11 5L6.5 9H3v6h3.5l4.5 4z" />{sound ? <path d="M15 9a4.5 4.5 0 010 6M18 6a9 9 0 010 12" /> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}</svg>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
         </button>
       </div>
       <a className="btn clay" href={CUSTOMIZER_URL}>Start your book</a>
+      <p className="fb-note">A sample book, laid out the way yours will be.</p>
     </section>
   );
 }

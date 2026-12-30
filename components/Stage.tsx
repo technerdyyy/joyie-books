@@ -11,7 +11,7 @@ import { LEAVES } from "./samplePages";
 import { useSelection } from "./Selection";
 
 const SPREADS = LEAVES.length + 1;
-const REST = { rx: -6, ry: 37 };
+const REST = { rx: -5, ry: 25 };
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 
 type Puff = { id: number; style: CSSProperties };
@@ -29,6 +29,7 @@ function Viewer() {
   const [puffs, setPuffs] = useState<Puff[]>([]);
   const table = useRef<HTMLDivElement>(null);
   const turn = useRef<HTMLDivElement>(null);
+  const floor = useRef<HTMLDivElement>(null);
   const nextId = useRef(0);
   const motion = useRef({ ...REST, idle: true, spin: 0, down: null as { x: number; y: number; moved: number; onBook: boolean } | null });
   const open = spread > 0;
@@ -93,6 +94,12 @@ function Viewer() {
     }
     const scale = innerWidth < 900 && !open ? 1.25 : 1;
     turn.current.style.transform = `scale(${scale}) rotateX(${m.rx}deg) rotateY(${m.ry}deg)`;
+    if (floor.current) {
+      // The shadow turns with the book: it slants along the bottom edge and narrows as the book turns side-on
+      const a = (m.ry * Math.PI) / 180;
+      const width = Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)) * 0.3;
+      floor.current.style.transform = `translateX(4%) rotate(${Math.sin(2 * a) * -6.5}deg) scaleX(${width * 0.85})`;
+    }
   });
 
   const settle = () => {
@@ -213,7 +220,7 @@ function Viewer() {
             })}
           </Book3D>
         </div>
-        <div className="floor" />
+        <div className="floor" ref={floor} />
         {puffs.map((p) => (
           <Heart key={p.id} className="puff" style={p.style} onAnimationEnd={() => setPuffs((all) => all.filter((q) => q.id !== p.id))} />
         ))}

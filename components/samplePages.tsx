@@ -26,13 +26,3 @@ export const LEAVES: { front: Side; reverse: Side }[] = [
     reverse: { content: <><big>Happy Valentine’s Day</big><span>The next chapter starts here.</span></> },
   },
 ];
-
-/** The longer sample in the flip-through section */
-export const FLIP_LEAVES = [
-  ...LEAVES.slice(0, 3),
-  {
-    front: { content: <><Photo name="kiss" /><Photo name="cafe" /></>, full: true },
-    reverse: { content: <><big>Still on our list</big><span>See the northern lights. Learn one dance properly. Grow old on the same couch.</span></> },
-  },
-  ...LEAVES.slice(3),
-];

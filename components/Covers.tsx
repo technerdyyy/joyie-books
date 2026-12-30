@@ -39,7 +39,7 @@ export default function Covers() {
           {books.map((book, i) => (
             <button key={book.slug} type="button" className="card" style={{ "--i": i } as CSSProperties} aria-haspopup="dialog" onClick={(e) => view(book, e.currentTarget.querySelector<HTMLElement>(".bk"))}>
               <span className="set">
-                <Book3D book={book} peek={<Dedication book={book} />} />
+                <Book3D book={book} peek={<Dedication />} />
               </span>
               <strong>{book.title}</strong>
               <small>{book.line}</small>

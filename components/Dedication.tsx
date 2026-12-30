@@ -1,27 +1,12 @@
-import Image from "next/image";
-import type { Book, Photo } from "@/lib/books";
-
-/** Pixel sizes of the files in public/photos */
-const SIZES: Record<Photo, { width: number; height: number }> = {
-  hug: { width: 190, height: 200 },
-  heart: { width: 218, height: 200 },
-  kiss: { width: 178, height: 178 },
-  cafe: { width: 314, height: 216 },
-  beach: { width: 193, height: 228 },
-  duo: { width: 232, height: 232 },
-};
-
-/** The first page inside every book: a small heading, the dedication line, then the cover couple's photo. */
-export default function Dedication({ book, eager }: { book: Book; eager?: boolean }) {
-  const size = SIZES[book.photo];
-  // Photos are square or portrait only: a wide one is cropped to a square around its middle
-  const ratio = Math.min(1, size.width / size.height);
-  const width = Math.round(52 * Math.sqrt(ratio));
+/** The first page inside every book: a small heading, the dedication line, then an empty frame where the customer's photo goes. */
+export default function Dedication() {
   return (
     <span className="ded">
       <span className="ded-head">For my favorite person</span>
       <span className="ded-line">Every page of this is ours.</span>
-      <Image className="ded-photo" src={`/photos/${book.photo}.webp`} alt="" {...size} loading={eager ? "eager" : "lazy"} draggable={false} style={{ width: `${width}%`, aspectRatio: ratio }} />
+      <span className="ded-photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" /><circle cx="8.5" cy="10" r="1.6" /><path d="M3.5 17.5l5-5 3.5 3.5 3-3 5.5 5" /></svg>
+      </span>
     </span>
   );
 }

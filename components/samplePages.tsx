@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import type { Book } from "@/lib/books";
+import Dedication from "./Dedication";
 
 const Photo = ({ name, wide }: { name: string; wide?: boolean }) => (
   <Image src={`/photos/${name}.webp`} alt="" width={300} height={300} loading="eager" className={wide ? "wide" : undefined} draggable={false} />
@@ -7,10 +9,10 @@ const Photo = ({ name, wide }: { name: string; wide?: boolean }) => (
 
 export type Side = { content: ReactNode; full?: boolean };
 
-/** The sample book shown on the stage. Each leaf has a front (right page) and a reverse (left page). */
-export const LEAVES: { front: Side; reverse: Side }[] = [
+/** The sample book shown on the stage. Each leaf has a front (right page) and a reverse (left page). It opens on the dedication page, with the photo of the couple on that book's cover. */
+export const sampleLeaves = (book: Book): { front: Side; reverse: Side }[] => [
   {
-    front: { content: <><big>For my favorite person</big><span>With all my love, always</span></> },
+    front: { content: <Dedication book={book} eager />, full: true },
     reverse: { content: <Photo name="hug" />, full: true },
   },
   {

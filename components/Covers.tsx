@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { ALL_BOOKS, COLLECTIONS } from "@/lib/books";
 import Book3D from "./Book3D";
+import Dedication from "./Dedication";
 import { useSelection } from "./Selection";
 
-const PEEKS = ["hug", "heart", "kiss", "cafe", "beach"];
 const NAMES = Object.keys(COLLECTIONS);
 
 export default function Covers() {
@@ -40,7 +39,7 @@ export default function Covers() {
           {books.map((book, i) => (
             <button key={book.slug} type="button" className="card" style={{ "--i": i } as CSSProperties} aria-haspopup="dialog" onClick={(e) => view(book, e.currentTarget.querySelector<HTMLElement>(".bk"))}>
               <span className="set">
-                <Book3D book={book} peek={<Image src={`/photos/${PEEKS[i % PEEKS.length]}.webp`} alt="" width={200} height={200} />} />
+                <Book3D book={book} peek={<Dedication book={book} />} />
               </span>
               <strong>{book.title}</strong>
               <small>{book.line}</small>

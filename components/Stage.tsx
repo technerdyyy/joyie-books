@@ -7,10 +7,9 @@ import { customizerUrl } from "@/lib/config";
 import { prefersCalm, useFrameLoop } from "@/lib/useFrameLoop";
 import Book3D from "./Book3D";
 import Heart from "./Heart";
-import { LEAVES } from "./samplePages";
+import { sampleLeaves } from "./samplePages";
 import { useSelection } from "./Selection";
 
-const SPREADS = LEAVES.length + 1;
 const REST = { rx: -5, ry: 25 };
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 
@@ -33,6 +32,8 @@ function Viewer() {
   const nextId = useRef(0);
   const motion = useRef({ ...REST, idle: true, spin: 0, down: null as { x: number; y: number; moved: number; onBook: boolean } | null });
   const open = spread > 0;
+  const leaves = sampleLeaves(book);
+  const SPREADS = leaves.length + 1;
 
   /** Moves the book between its place on the page and the middle of the viewer. */
   const fly = (direction: "normal" | "reverse") => {
@@ -202,7 +203,7 @@ function Viewer() {
             } as CSSProperties}
           >
             <i className="last"><big>To be continued</big></i>
-            {LEAVES.map((leaf, i) => {
+            {leaves.map((leaf, i) => {
               const flipped = i + 1 < spread;
               return (
                 <span
